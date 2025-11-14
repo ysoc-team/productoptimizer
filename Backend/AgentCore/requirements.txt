@@ -1,0 +1,17 @@
+strands-agents
+strands-agents-tools
+bedrock-agentcore
+bedrock-agentcore[cli]
+boto3
+requests
+google-search-results
+flask
+flask-cors
+google-cloud-vision
+Pillow
+woocommerce
+bedrock-agentcore-starter-toolkit
+python-dotenv
+rembg
+pillow
+onnxruntime

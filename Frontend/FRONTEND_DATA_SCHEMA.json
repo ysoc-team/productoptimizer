@@ -1,0 +1,773 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Amazon Product Optimizer - Frontend Data Schema",
+  "description": "Complete JSON structure for all data displayed in the frontend dashboard with 6 tabs",
+  "type": "object",
+  "required": ["title", "bullets", "description", "keywords", "competitors"],
+  "properties": {
+    
+    "title": {
+      "type": "string",
+      "description": "SEO-optimized product title (150-200 characters recommended)",
+      "minLength": 1,
+      "maxLength": 500,
+      "example": "Premium Wireless Headphones - Active Noise Cancelling, 30H Battery Life, Hi-Fi Sound Quality, Bluetooth 5.0 - Perfect for Travel, Work & Gaming"
+    },
+
+    "bullets": {
+      "type": "array",
+      "description": "5 key feature bullet points for product listing",
+      "minItems": 0,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 500
+      },
+      "example": [
+        "PREMIUM SOUND QUALITY: Hi-Fi stereo sound with deep bass and crystal clear treble",
+        "30-HOUR BATTERY LIFE: Extended playtime with quick charge support",
+        "ACTIVE NOISE CANCELLING: Block out ambient noise for immersive experience",
+        "COMFORTABLE DESIGN: Lightweight with memory foam ear cushions",
+        "MULTI-DEVICE CONNECTIVITY: Connect to 2 devices simultaneously"
+      ]
+    },
+
+    "description": {
+      "type": "string",
+      "description": "Detailed product description (200-300 words recommended)",
+      "minLength": 0,
+      "maxLength": 5000,
+      "example": "Experience superior audio quality with our Premium Wireless Headphones. Featuring advanced active noise cancelling technology..."
+    },
+
+    "keywords": {
+      "type": "array",
+      "description": "SEO keywords for Amazon search optimization (10-15 recommended)",
+      "minItems": 0,
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 100
+      },
+      "example": [
+        "wireless headphones",
+        "noise cancelling headphones",
+        "bluetooth headphones",
+        "premium headphones",
+        "long battery headphones",
+        "comfortable headphones",
+        "travel headphones",
+        "gaming headphones",
+        "work from home headphones",
+        "over ear headphones"
+      ]
+    },
+
+    "competitors": {
+      "type": "array",
+      "description": "List of competitor products (5-10 recommended)",
+      "minItems": 0,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["title"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Competitor product title",
+            "example": "Sony WH-1000XM4 Wireless Headphones"
+          },
+          "price": {
+            "type": "string",
+            "description": "Competitor product price",
+            "example": "$349.99"
+          },
+          "review_count": {
+            "type": "string",
+            "description": "Number of reviews",
+            "example": "12,345 reviews"
+          },
+          "rating": {
+            "type": "number",
+            "description": "Product rating (1-5)",
+            "minimum": 1,
+            "maximum": 5,
+            "example": 4.5
+          },
+          "asin": {
+            "type": "string",
+            "description": "Amazon ASIN",
+            "example": "B08MVGF24M"
+          },
+          "url": {
+            "type": "string",
+            "description": "Product URL",
+            "example": "https://amazon.com/dp/B08MVGF24M"
+          },
+          "key_features": {
+            "type": "array",
+            "description": "Key features of competitor product",
+            "items": {
+              "type": "string"
+            },
+            "example": ["Premium Quality", "Fast Shipping", "Best Seller"]
+          }
+        }
+      }
+    },
+
+    "transformed_image": {
+      "type": "object",
+      "description": "Transformed product image using AWS Bedrock Titan",
+      "properties": {
+        "image_base64": {
+          "type": "string",
+          "description": "Base64 encoded transformed image",
+          "example": "iVBORw0KGgoAAAANSUhEUgAA..."
+        },
+        "image_path": {
+          "type": "string",
+          "description": "Local path to saved image",
+          "example": "output_images/titan_transformed_abc123.png"
+        },
+        "original_url": {
+          "type": "string",
+          "description": "Original image URL",
+          "example": "https://example.com/product.jpg"
+        },
+        "style": {
+          "type": "string",
+          "description": "Style used for transformation",
+          "example": "professional product photoshoot"
+        },
+        "model_used": {
+          "type": "string",
+          "description": "AI model used",
+          "example": "Amazon Bedrock Titan Image Generator v2"
+        }
+      }
+    },
+
+    "image_error": {
+      "type": "string",
+      "description": "Error message if image transformation failed",
+      "example": "Image transformation failed: Invalid format"
+    },
+
+    "other_details": {
+      "type": "object",
+      "description": "Comprehensive additional product details and metadata",
+      "properties": {
+        
+        "seo_score": {
+          "type": ["number", "string"],
+          "description": "SEO optimization score (0-10)",
+          "minimum": 0,
+          "maximum": 10,
+          "example": 8.5
+        },
+
+        "suggested_price_range": {
+          "type": "string",
+          "description": "Recommended price range based on market analysis",
+          "example": "$79.99 - $149.99"
+        },
+
+        "analysis_timestamp": {
+          "type": "string",
+          "description": "Timestamp of analysis",
+          "format": "date-time",
+          "example": "2025-10-04 14:30:00"
+        },
+
+        "product_name": {
+          "type": "string",
+          "description": "Original product name from user input",
+          "example": "Soundcore Headphones"
+        },
+
+        "brand": {
+          "type": "string",
+          "description": "Product brand",
+          "example": "Soundcore"
+        },
+
+        "category": {
+          "type": "string",
+          "description": "Product category and subcategory",
+          "example": "Electronics > Audio > Headphones > Over-Ear Headphones"
+        },
+
+        "target_audience": {
+          "type": "string",
+          "description": "Target customer demographic",
+          "example": "Tech enthusiasts, professionals, audio lovers, travelers"
+        },
+
+        "best_use_cases": {
+          "type": "array",
+          "description": "Recommended use cases for the product",
+          "items": {
+            "type": "string"
+          },
+          "example": [
+            "Professional work environment - calls and meetings",
+            "Travel and commuting - noise cancellation",
+            "Home entertainment - movies and music",
+            "Gaming sessions - immersive audio",
+            "Exercise and workouts - secure fit",
+            "Remote work - all-day comfort"
+          ]
+        },
+
+        "data_sources": {
+          "type": "array",
+          "description": "Sources used for analysis",
+          "items": {
+            "type": "string"
+          },
+          "example": ["AI Agent", "SerpApi", "Amazon Product Database", "Competitor Analysis"]
+        },
+
+        "product_specifications": {
+          "type": "object",
+          "description": "Technical product specifications",
+          "properties": {
+            "brand": {
+              "type": "string",
+              "example": "Soundcore"
+            },
+            "model": {
+              "type": "string",
+              "example": "Q30 Pro"
+            },
+            "condition": {
+              "type": "string",
+              "example": "Brand New"
+            },
+            "warranty": {
+              "type": "string",
+              "example": "18-month manufacturer warranty + extended protection available"
+            },
+            "color_options": {
+              "type": "string",
+              "example": "Black, Silver, Blue, Rose Gold"
+            },
+            "package_includes": {
+              "type": "string",
+              "example": "1x Headphones, USB-C Cable, Carrying Case, User Manual"
+            },
+            "dimensions": {
+              "type": "string",
+              "example": "20 x 15 x 8 cm"
+            },
+            "weight": {
+              "type": "string",
+              "example": "250g"
+            },
+            "battery_life": {
+              "type": "string",
+              "example": "30 hours"
+            },
+            "connectivity": {
+              "type": "string",
+              "example": "Bluetooth 5.0, 3.5mm jack"
+            }
+          }
+        },
+
+        "key_differentiators": {
+          "type": "array",
+          "description": "What makes this product unique (displayed in Competitive Edge tab)",
+          "items": {
+            "type": "string"
+          },
+          "example": [
+            "Industry-leading 30-hour battery life",
+            "Advanced hybrid active noise cancellation",
+            "Premium lightweight materials for comfort",
+            "Multi-device simultaneous connectivity",
+            "Extended 18-month warranty coverage",
+            "Exceptional sound quality at mid-range price"
+          ]
+        },
+
+        "competitive_advantages": {
+          "type": "array",
+          "description": "Advantages over competitors",
+          "items": {
+            "type": "string"
+          },
+          "example": [
+            "Better price-to-performance ratio than premium brands",
+            "Superior quality compared to budget alternatives",
+            "More features than similarly priced products",
+            "Brand reputation and reliability",
+            "Comprehensive customer support"
+          ]
+        },
+
+        "market_positioning": {
+          "type": "string",
+          "description": "Overall market positioning strategy",
+          "example": "Premium quality at consumer-friendly pricing - ideal for value-conscious buyers seeking excellence"
+        },
+
+        "improvement_suggestions": {
+          "type": "array",
+          "description": "Actionable suggestions to improve listing (displayed in Insights tab)",
+          "items": {
+            "type": "string"
+          },
+          "example": [
+            "Add lifestyle images showing product in real-world scenarios",
+            "Include customer testimonial videos highlighting performance",
+            "Create detailed comparison chart with competing products",
+            "Optimize A+ content with brand story and technology",
+            "Add FAQ section addressing common purchase questions",
+            "Include trust badges, certifications, and awards",
+            "Enhance mobile shopping experience with optimized images"
+          ]
+        },
+
+        "recommended_backend_search_terms": {
+          "type": "array",
+          "description": "Backend search terms for Amazon (hidden from customers)",
+          "items": {
+            "type": "string"
+          },
+          "example": [
+            "wireless headphones bluetooth",
+            "noise cancelling headphones",
+            "over ear headphones wireless",
+            "premium headphones",
+            "long battery headphones",
+            "comfortable headphones all day",
+            "travel headphones",
+            "work from home headphones",
+            "gaming headphones",
+            "amazon choice headphones"
+          ]
+        },
+
+        "seo_analysis": {
+          "type": "object",
+          "description": "Detailed SEO analysis metrics",
+          "properties": {
+            "title_length": {
+              "type": "number",
+              "description": "Character count of title",
+              "example": 175
+            },
+            "title_optimal": {
+              "type": "boolean",
+              "description": "Whether title length is optimal (150-200 chars)",
+              "example": true
+            },
+            "bullet_count": {
+              "type": "number",
+              "description": "Number of bullet points",
+              "example": 5
+            },
+            "description_word_count": {
+              "type": "number",
+              "description": "Word count of description",
+              "example": 250
+            },
+            "keyword_count": {
+              "type": "number",
+              "description": "Number of keywords",
+              "example": 15
+            },
+            "competitor_count": {
+              "type": "number",
+              "description": "Number of competitors analyzed",
+              "example": 5
+            }
+          }
+        },
+
+        "quality_indicators": {
+          "type": "object",
+          "description": "Quality indicators for various aspects",
+          "properties": {
+            "listing_quality": {
+              "type": "string",
+              "enum": ["excellent", "good", "needs_improvement"],
+              "example": "good"
+            },
+            "content_completeness": {
+              "type": "string",
+              "enum": ["complete", "partial", "minimal"],
+              "example": "complete"
+            },
+            "image_quality": {
+              "type": "string",
+              "enum": ["professional", "good", "needs_enhancement"],
+              "example": "professional"
+            },
+            "keyword_optimization": {
+              "type": "string",
+              "enum": ["optimized", "good", "needs_work"],
+              "example": "optimized"
+            }
+          }
+        },
+
+        "pricing_strategy": {
+          "type": "object",
+          "description": "Pricing analysis and recommendations",
+          "properties": {
+            "suggested_price": {
+              "type": "string",
+              "example": "$99.99"
+            },
+            "min_price": {
+              "type": "string",
+              "example": "$79.99"
+            },
+            "max_price": {
+              "type": "string",
+              "example": "$149.99"
+            },
+            "competitor_avg_price": {
+              "type": "string",
+              "example": "$120.00"
+            },
+            "pricing_position": {
+              "type": "string",
+              "enum": ["budget", "mid-range", "premium", "luxury"],
+              "example": "mid-range"
+            },
+            "price_advantage": {
+              "type": "string",
+              "example": "15% below premium segment average"
+            }
+          }
+        },
+
+        "customer_pain_points_addressed": {
+          "type": "array",
+          "description": "Customer problems this product solves",
+          "items": {
+            "type": "string"
+          },
+          "example": [
+            "Long battery life for extended use",
+            "Comfortable for all-day wear",
+            "Easy connectivity and setup",
+            "Durable construction",
+            "Excellent customer support"
+          ]
+        },
+
+        "shipping_details": {
+          "type": "object",
+          "description": "Shipping and fulfillment information",
+          "properties": {
+            "prime_eligible": {
+              "type": "boolean",
+              "example": true
+            },
+            "shipping_speed": {
+              "type": "string",
+              "example": "Ships within 24 hours"
+            },
+            "fulfillment_method": {
+              "type": "string",
+              "enum": ["FBA", "FBM", "Seller"],
+              "example": "FBA"
+            }
+          }
+        },
+
+        "warranty_info": {
+          "type": "string",
+          "description": "Warranty details",
+          "example": "1 Year Manufacturer Warranty + Optional Extended Protection"
+        },
+
+        "market_gap_opportunities": {
+          "type": "array",
+          "description": "Opportunities identified in market analysis",
+          "items": {
+            "type": "object",
+            "properties": {
+              "priority": {
+                "type": "string",
+                "enum": ["high", "medium", "low", "quick_win"],
+                "example": "high"
+              },
+              "opportunity": {
+                "type": "string",
+                "example": "Eco-Friendly Materials"
+              },
+              "description": {
+                "type": "string",
+                "example": "None of your competitors highlight sustainable manufacturing. Add this to your bullet points!"
+              }
+            }
+          },
+          "example": [
+            {
+              "priority": "high",
+              "opportunity": "Eco-Friendly Materials",
+              "description": "None of your competitors highlight sustainable manufacturing. Add this to your bullet points!"
+            },
+            {
+              "priority": "medium",
+              "opportunity": "AI-Powered Features",
+              "description": "Market research shows growing demand for smart audio features. Consider highlighting any AI capabilities."
+            },
+            {
+              "priority": "quick_win",
+              "opportunity": "Size/Color Options",
+              "description": "Competitors offer limited variety. Showcase your color options prominently in images."
+            }
+          ]
+        },
+
+        "feature_comparison_matrix": {
+          "type": "object",
+          "description": "Feature comparison with competitors",
+          "properties": {
+            "features": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "feature_name": {
+                    "type": "string",
+                    "example": "Active Noise Cancellation"
+                  },
+                  "your_product": {
+                    "type": "boolean",
+                    "example": true
+                  },
+                  "competitor_a": {
+                    "type": "boolean",
+                    "example": true
+                  },
+                  "competitor_b": {
+                    "type": "boolean",
+                    "example": false
+                  }
+                }
+              },
+              "example": [
+                {
+                  "feature_name": "Active Noise Cancellation",
+                  "your_product": true,
+                  "competitor_a": true,
+                  "competitor_b": false
+                },
+                {
+                  "feature_name": "30+ Hour Battery",
+                  "your_product": true,
+                  "competitor_a": false,
+                  "competitor_b": false
+                },
+                {
+                  "feature_name": "Multi-Device Pairing",
+                  "your_product": true,
+                  "competitor_a": true,
+                  "competitor_b": false
+                }
+              ]
+            }
+          }
+        },
+
+        "response_metadata": {
+          "type": "object",
+          "description": "Metadata about the API response",
+          "properties": {
+            "response_length": {
+              "type": "string",
+              "example": "2,847 characters"
+            },
+            "processing_time": {
+              "type": "string",
+              "example": "3.2 seconds"
+            },
+            "api_version": {
+              "type": "string",
+              "example": "v1.0"
+            },
+            "model_version": {
+              "type": "string",
+              "example": "bedrock-claude-v2"
+            }
+          }
+        }
+      }
+    }
+  },
+
+  "example": {
+    "title": "Soundcore Wireless Headphones - Active Noise Cancelling, 30H Battery Life, Hi-Fi Sound Quality, Bluetooth 5.0, Memory Foam Cushions - Perfect for Travel, Work, Gaming & Home Entertainment",
+    
+    "bullets": [
+      "SUPERIOR SOUND QUALITY: Hi-Fi stereo sound with deep bass, crystal clear treble, and balanced mids for immersive audio experience",
+      "30-HOUR BATTERY LIFE: Extended playtime with quick charge support - 5 minutes charging gives 4 hours playback",
+      "ADVANCED NOISE CANCELLATION: Hybrid active noise cancelling blocks 95% of ambient noise for distraction-free listening",
+      "ALL-DAY COMFORT: Lightweight design with memory foam ear cushions and adjustable headband for extended wear",
+      "MULTI-DEVICE CONNECTIVITY: Connect to 2 devices simultaneously with Bluetooth 5.0 for seamless switching"
+    ],
+    
+    "description": "Experience superior audio quality with Soundcore Wireless Headphones. Featuring advanced active noise cancelling technology, these premium headphones block out 95% of ambient noise, allowing you to immerse yourself in your music, podcasts, or calls. With an impressive 30-hour battery life and quick charge support, you'll never run out of power during your commute or long flights. The Hi-Fi stereo sound delivers deep bass, crystal clear treble, and balanced mids for an exceptional listening experience. Memory foam ear cushions and lightweight design ensure all-day comfort, while Bluetooth 5.0 enables seamless multi-device connectivity. Perfect for professionals, travelers, gamers, and audio enthusiasts. Includes premium carrying case, USB-C cable, and 18-month warranty.",
+    
+    "keywords": [
+      "wireless headphones",
+      "noise cancelling headphones",
+      "bluetooth headphones",
+      "over ear headphones",
+      "premium headphones",
+      "long battery headphones",
+      "comfortable headphones",
+      "travel headphones",
+      "gaming headphones",
+      "work from home headphones",
+      "soundcore headphones",
+      "active noise cancelling",
+      "hi-fi headphones",
+      "wireless bluetooth headset",
+      "professional headphones"
+    ],
+    
+    "competitors": [
+      {
+        "title": "Sony WH-1000XM4 Wireless Premium Noise Canceling Overhead Headphones",
+        "price": "$349.99",
+        "review_count": "12,456 reviews",
+        "rating": 4.7,
+        "asin": "B08MVGF24M"
+      },
+      {
+        "title": "Bose QuietComfort 45 Bluetooth Wireless Noise Cancelling Headphones",
+        "price": "$329.00",
+        "review_count": "8,234 reviews",
+        "rating": 4.6,
+        "asin": "B098FKXT8L"
+      },
+      {
+        "title": "JBL LIVE 660NC Wireless Over-Ear Noise Cancelling Headphones",
+        "price": "$149.95",
+        "review_count": "5,678 reviews",
+        "rating": 4.4,
+        "asin": "B08LTGB7JK"
+      },
+      {
+        "title": "Anker Soundcore Life Q30 Hybrid Active Noise Cancelling Headphones",
+        "price": "$79.99",
+        "review_count": "15,342 reviews",
+        "rating": 4.5,
+        "asin": "B08HMWZBXC"
+      },
+      {
+        "title": "Sennheiser HD 450BT Bluetooth 5.0 Wireless Headphone with Active Noise Cancellation",
+        "price": "$199.95",
+        "review_count": "3,891 reviews",
+        "rating": 4.3,
+        "asin": "B083T8Z4KX"
+      }
+    ],
+    
+    "transformed_image": {
+      "image_base64": "iVBORw0KGgoAAAANSUhEUgAAAAUA...",
+      "image_path": "output_images/titan_transformed_abc123.png",
+      "original_url": "https://example.com/product.jpg",
+      "style": "professional product photoshoot",
+      "model_used": "Amazon Bedrock Titan Image Generator v2"
+    },
+    
+    "other_details": {
+      "seo_score": 8.5,
+      "suggested_price_range": "$79.99 - $149.99",
+      "analysis_timestamp": "2025-10-04 14:30:00",
+      "product_name": "Soundcore Headphones",
+      "brand": "Soundcore",
+      "category": "Electronics > Audio > Headphones > Over-Ear Headphones",
+      "target_audience": "Tech enthusiasts, professionals, audio lovers, travelers, remote workers",
+      
+      "best_use_cases": [
+        "Professional work environment - video calls and meetings",
+        "Travel and commuting - noise cancellation for flights and trains",
+        "Home entertainment - movies, music, and streaming",
+        "Gaming sessions - immersive audio experience",
+        "Exercise and workouts - secure fit for active use",
+        "Remote work - all-day comfort for long work sessions"
+      ],
+      
+      "key_differentiators": [
+        "Industry-leading 30-hour battery life with quick charge",
+        "Advanced hybrid active noise cancellation (95% noise blocking)",
+        "Premium lightweight materials for all-day comfort",
+        "Multi-device simultaneous connectivity via Bluetooth 5.0",
+        "Extended 18-month warranty coverage included",
+        "Exceptional Hi-Fi sound quality at mid-range price point"
+      ],
+      
+      "competitive_advantages": [
+        "Better price-to-performance ratio than Sony and Bose",
+        "Superior battery life compared to most competitors",
+        "More features than similarly priced products",
+        "Strong brand reputation in audio market",
+        "Comprehensive customer support and warranty"
+      ],
+      
+      "improvement_suggestions": [
+        "Add lifestyle images showing product in real-world scenarios",
+        "Include customer testimonial videos highlighting performance",
+        "Create detailed comparison chart with competing products",
+        "Optimize A+ content with brand story and technology details",
+        "Add FAQ section addressing common purchase questions",
+        "Include trust badges, certifications, and awards won",
+        "Enhance mobile shopping experience with optimized images"
+      ],
+      
+      "recommended_backend_search_terms": [
+        "wireless headphones bluetooth",
+        "noise cancelling headphones over ear",
+        "premium headphones long battery",
+        "comfortable headphones all day wear",
+        "travel headphones noise cancellation",
+        "work from home headphones wireless",
+        "gaming headphones bluetooth",
+        "soundcore wireless headphones",
+        "active noise cancelling headphones",
+        "amazon choice headphones wireless"
+      ],
+      
+      "market_positioning": "Premium quality at consumer-friendly pricing - positioned between budget options ($40-80) and luxury brands ($300+). Ideal for value-conscious buyers seeking professional-grade features without premium brand markup.",
+      
+      "customer_pain_points_addressed": [
+        "Long battery life eliminates frequent charging anxiety",
+        "Comfortable design prevents ear fatigue during extended use",
+        "Easy Bluetooth connectivity removes setup frustrations",
+        "Durable construction ensures long-term reliability",
+        "Excellent noise cancellation improves focus in noisy environments"
+      ],
+      
+      "market_gap_opportunities": [
+        {
+          "priority": "high",
+          "opportunity": "Eco-Friendly Materials",
+          "description": "None of your competitors highlight sustainable manufacturing. Add this to your bullet points to attract environmentally conscious buyers!"
+        },
+        {
+          "priority": "medium",
+          "opportunity": "AI-Powered Features",
+          "description": "Market research shows growing demand for smart audio features. Consider highlighting any AI-powered adaptive noise cancellation or sound optimization."
+        },
+        {
+          "priority": "quick_win",
+          "opportunity": "Color Variety",
+          "description": "Competitors offer limited color options. Showcase your available colors prominently in product images to increase appeal."
+        }
+      ]
+    }
+  }
+}

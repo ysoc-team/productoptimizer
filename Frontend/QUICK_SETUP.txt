@@ -1,0 +1,117 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║                                                                   ║
+║           🔑 AWS COGNITO SETUP - QUICK REFERENCE                 ║
+║                                                                   ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+📝 WHAT YOU NEED TO UPDATE IN `.env`:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+File: Frontend/amazon-optimizer/.env
+
+Required Variables:
+┌─────────────────────────────────────────────────────────────────┐
+│ REACT_APP_AWS_REGION=us-east-1                                  │
+│ REACT_APP_USER_POOL_ID=us-east-1_XXXXXXXXX                      │
+│ REACT_APP_USER_POOL_CLIENT_ID=xxxxxxxxxxxxxxxxxxxx              │
+└─────────────────────────────────────────────────────────────────┘
+
+🎯 WHERE TO GET THESE VALUES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣  CREATE COGNITO USER POOL
+   └─ AWS Console → Cognito → Create user pool
+   └─ URL: https://console.aws.amazon.com/cognito/
+
+2️⃣  GET USER POOL ID
+   └─ Cognito Console → User pools → [Your Pool]
+   └─ Copy "User pool ID" (e.g., us-east-1_9Examp1e0)
+
+3️⃣  GET APP CLIENT ID
+   └─ Same page → "App integration" tab
+   └─ Scroll to "App clients and analytics"
+   └─ Copy "Client ID" (e.g., 3exampleexample...)
+
+4️⃣  NOTE YOUR AWS REGION
+   └─ It's the prefix of your User Pool ID (e.g., us-east-1)
+
+🚀 QUICK SETUP OPTIONS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Option A - Automatic Setup:
+┌─────────────────────────────────────────────────────────────────┐
+│ cd Frontend                                                      │
+│ .\setup-cognito.ps1                                              │
+└─────────────────────────────────────────────────────────────────┘
+
+Option B - Manual Setup:
+┌─────────────────────────────────────────────────────────────────┐
+│ 1. Open: Frontend/amazon-optimizer/.env                          │
+│ 2. Update the 3 variables above                                 │
+│ 3. Save file                                                     │
+│ 4. Restart React app: npm start                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+🧪 TEST YOUR SETUP:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1: Start the app
+┌─────────────────────────────────────────────────────────────────┐
+│ cd Frontend/amazon-optimizer                                     │
+│ npm start                                                        │
+└─────────────────────────────────────────────────────────────────┘
+
+Step 2: Visit http://localhost:3000
+   ✓ Should redirect to /login
+
+Step 3: Create account
+   • Email: your-email@example.com
+   • Password: Test@123456 (example)
+
+Step 4: Verify email
+   • Check inbox for verification code
+   • Enter code in app
+
+Step 5: Sign in
+   • Use your credentials
+   • See username in header ✓
+
+⚠️  IMPORTANT NOTES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔴 When creating User Pool:
+   • Sign-in option: Email (required)
+   • Client secret: DON'T generate (important!)
+   • Authentication flows: Enable all 3 options
+   • Self-registration: Enable
+
+🔴 After updating .env:
+   • MUST restart React app (Ctrl+C, then npm start)
+   • Changes won't work without restart
+
+🔴 Password requirements:
+   • At least 8 characters
+   • Uppercase + lowercase + number + special char
+   • Example: Test@123456
+
+📚 DETAILED GUIDES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Full Setup Guide:     Frontend/COGNITO_SETUP_GUIDE.md
+Configuration Guide:  Frontend/CONFIGURATION_CHECKLIST.md
+
+🎯 SUMMARY:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Create Cognito User Pool in AWS ✓
+2. Copy 3 values (Region, Pool ID, Client ID) ✓
+3. Update .env file with those values ✓
+4. Restart React app ✓
+5. Test by creating an account ✓
+
+═══════════════════════════════════════════════════════════════════════
+
+Need help? Check CONFIGURATION_CHECKLIST.md for troubleshooting!
+
+
+

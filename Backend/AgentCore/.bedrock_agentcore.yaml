@@ -1,0 +1,41 @@
+default_agent: amazonoptimizer
+agents:
+  amazonoptimizer:
+    name: amazonoptimizer
+    entrypoint: C:/Users/U6078087/Learning/Hackathon/Hackathon/Backend/AgentCore/api.py
+    platform: linux/arm64
+    container_runtime: none
+    source_path: C:\Users\U6078087\Learning\Hackathon\Hackathon\Backend\AgentCore
+    aws:
+      execution_role: arn:aws:iam::428903672144:role/AmazonBedrockAgentCoreSDKRuntime-us-west-2-bf65cdba2d
+      execution_role_auto_create: false
+      account: '428903672144'
+      region: us-west-2
+      ecr_repository: 428903672144.dkr.ecr.us-west-2.amazonaws.com/bedrock-agentcore-amazonoptimizer
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+        network_mode_config: null
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: amazonoptimizer-U0fPD17vK0
+      agent_arn: arn:aws:bedrock-agentcore:us-west-2:428903672144:runtime/amazonoptimizer-U0fPD17vK0
+      agent_session_id: 8b7fa5f9-0c61-4ec0-9a6b-ec220c559769
+    codebuild:
+      project_name: bedrock-agentcore-amazonoptimizer-builder
+      execution_role: arn:aws:iam::428903672144:role/AmazonBedrockAgentCoreSDKCodeBuild-us-west-2-bf65cdba2d
+      source_bucket: bedrock-agentcore-codebuild-sources-428903672144-us-west-2
+    memory:
+      mode: STM_ONLY
+      memory_id: amazonoptimizer_mem-5tC5zUEdGx
+      memory_arn: arn:aws:bedrock-agentcore:us-west-2:428903672144:memory/amazonoptimizer_mem-5tC5zUEdGx
+      memory_name: amazonoptimizer_mem
+      event_expiry_days: 30
+      first_invoke_memory_check_done: true
+      was_created_by_toolkit: true
+    authorizer_configuration: null
+    request_header_configuration: null
+    oauth_configuration: null
